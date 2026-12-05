@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আমাদের ক্লান</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14231c;--card:#1e332a;--line:#355245;--fg:#f1eedf;--mute:#a9bcae;--gold:#f2b632}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 'Hind Siliguri',sans-serif}
+main{max-width:760px;margin:auto;padding:32px 16px;display:grid;gap:24px}
+header{text-align:center;border-bottom:4px solid var(--gold);padding-bottom:24px}
+h1{color:var(--gold);font-size:2.4rem;margin:0;overflow-wrap:anywhere}
+h2{margin:0 0 12px;font-size:1.3rem}
+p{margin:6px 0;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:12px}
+.stats b{display:block;color:var(--gold);font-size:1.25rem;overflow-wrap:anywhere}
+ul{margin:0;padding-inline-start:20px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600}
+input,select{font:inherit;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+button{font:700 1.05rem 'Hind Siliguri',sans-serif;padding:12px;border:0;border-radius:8px;background:var(--gold);color:#241a02;cursor:pointer}
+:focus-visible{outline:3px solid #fff}
+#msg{color:var(--gold)}
+footer{text-align:center;font-size:.8rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<select id="lang" aria-label="Language" style="justify-self:end;width:auto"><option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="id">Bahasa Indonesia</option></select>
+<header><h1 id="name"></h1><p id="slogan"></p><p><span data-i="tagL">ক্লান ট্যাগ</span>: </p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:6px"><strong id="tag" style="font:700 1.5rem monospace;letter-spacing:1px;border:2px dashed var(--gold);border-radius:8px;padding:6px 14px;user-select:all;-webkit-user-select:all"></strong><button type="button" id="copy" data-i="copy">📋 কপি করুন</button></div>
+<p id="copied" role="status" style="color:var(--gold)"></p></header>
+<section><h2 data-i="details">ক্লান ডিটেলস</h2><div class="stats" id="stats"></div></section>
+<section><h2 data-i="rulesH">ক্লানের নিয়ম</h2><ol id="rules" style="margin:0;padding-inline-start:26px"></ol>
+<h2 data-i="penH" style="margin-top:20px">⚠️ শাস্তি</h2><ul><li data-i="p1"></li><li data-i="p2"></li><li data-i="p3"></li></ul>
+<section><h2 data-i="join">ক্লানে জয়েন করুন</h2>
+<form id="join">
+<label><span data-i="pname">আপনার নাম</span><input id="pname" required></label>
+<label><span data-i="ptag">প্লেয়ার ট্যাগ</span><input id="ptag" placeholder="#ABC123" required></label>
+<label><span data-i="th">টাউন হল লেভেল</span><input id="th" type="number" min="12" max="30" required></label>
+<label><span data-i="wa">WhatsApp নাম্বার</span><input id="wa" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" required></label>
+<label><span data-i="src">ক্লানের ID কোথা থেকে পেয়েছেন?</span><select id="src" required><option value="" data-i="pick">বাছাই করুন</option><option>WhatsApp</option><option>Facebook</option><option>Instagram</option><option>YouTube</option></select></label>
+<label><span data-i="ref">যেখান থেকে পেয়েছেন তার নাম (ব্যক্তি, গ্রুপ, পেজ বা চ্যানেল)</span><input id="ref" required></label>
+<button data-i="send">WhatsApp এ আবেদন পাঠান</button>
+<p id="msg" role="status"></p>
+</form></section>
+<footer data-i="foot">এটি একটি ফ্যান সাইট, Supercell এর অফিসিয়াল সাইট নয়।</footer>
+</main>
+<script>
+// ===== শুধু এই অংশে আপনার তথ্য বসান =====
+const CLAN = {
+  name: "Senter Fress",
+  slogan: "একসাথে খেলি, একসাথে জিতি",
+  tag: "#2RVJYUJ8R",
+  leaderWhatsApp: "8801333934383", // 880 দিয়ে শুরু, + বা স্পেস ছাড়া
+  stats: { "ক্লান লেভেল": "12", "মেম্বার": "42/50", "ওয়ার লিগ": "Crystal II", "লিডার": "NSN GAMER", "মিনিমাম টাউন হল": "TH 12" },
+  rules: ["সম্মান: সবাইকে সম্মান রেখে যেকোনো কথা বলতে পারেন। সবাই ফ্রি মাইন্ডের।", "ওয়ার: ওয়ারে নাম দিলে দুইটি অ্যাটাকই বাধ্যতামূলক।", "CWL: লিডার বা কো-লিডারের নির্দেশনা অনুযায়ী নির্দিষ্ট বেসে অ্যাটাক দিতে হবে।", "ডোনেশন: চাওয়া ট্রুপস ডোনেট করুন। ভুল ডোনেশন নয়।", "অ্যাক্টিভিটি: অ্যাক্টিভ থাকুন। ইনঅ্যাক্টিভ মেম্বারদের কিক করা হতে পারে।", "প্রমোশন: নিজের যোগ্যতায় র‍্যাংক অর্জন করুন। কখনো প্রমোশন চাইবেন না।", "ক্লান গেমস: সবাইকে অবদান রাখতে হবে।", "ক্যাপিটাল রেইড: সবগুলো অ্যাটাক সম্পন্ন করুন।", "লিডারশিপ: লিডার ও কো-লিডারের নির্দেশ মেনে চলুন।", "ওয়ার সিলেকশন: লিডারদের বাছাই করা প্লেয়ারই চূড়ান্ত। কোনো তর্ক নয়।", "বুঝে অ্যাটাক: অসাবধানে বা তাড়াহুড়ো করে অ্যাটাক নয়।", "শৃঙ্খলা: কোনো অজুহাত নয়, কোনো পক্ষপাত নয়।"]
+};
+// =======================================
+const $ = id => document.getElementById(id);
+const T = {
+ bn: { slogan: CLAN.slogan, rules: CLAN.rules, stats: Object.keys(CLAN.stats), btn: "English",
+  tagL:"ক্লান ট্যাগ", copy:"📋 কপি করুন", done:"✅ কপি হয়েছে", fail:"ট্যাগটি চেপে ধরে কপি করুন", details:"ক্লান ডিটেলস", rulesH:"⚔️ কঠোর ক্লান রুলস (জয়েনের আগে পড়ুন)", penH:"⚠️ শাস্তি", p1:"প্রথমবার নিয়ম ভাঙলে: ওয়ার্নিং", p2:"দ্বিতীয়বার: ডিমোশন", p3:"বারবার নিয়ম ভাঙলে: কিক", join:"ক্লানে জয়েন করুন", pname:"আপনার নাম", ptag:"প্লেয়ার ট্যাগ", th:"টাউন হল লেভেল", wa:"WhatsApp নাম্বার", send:"WhatsApp এ আবেদন পাঠান", foot:"এটি একটি ফ্যান সাইট, Supercell এর অফিসিয়াল সাইট নয়।",
+  badNum:"সঠিক WhatsApp নাম্বার দিন।", noLead:"লিডারের নাম্বার এখনো সেট করা হয়নি।", opening:"WhatsApp খুলছে। সেখানে Send চাপলে আবেদন পৌঁছাবে।" },
+ en: { slogan: "Play together, win together", rules: ["RESPECT: You can talk about anything as long as you respect everyone. We are all open-minded.", "WAR: Both attacks are mandatory if opted in.", "CWL: Attack the specific base assigned by the leader or co-leader.", "DONATIONS: Donate requested troops. No wrong donations.", "ACTIVITY: Stay active. Inactive members may be kicked.", "PROMOTION: Earn your rank. Never ask for promotion.", "CLAN GAMES: Everyone must contribute.", "CAPITAL RAID: Complete all available attacks.", "LEADERSHIP: Follow leader and co-leader instructions.", "WAR DECISION: Players selected by leaders are final. No arguments.", "ATTACK SMART: No careless or rushed attacks.", "DISCIPLINE: No excuses, no favoritism."],
+  stats: ["Clan Level","Members","War League","Leader","Minimum Town Hall"], btn: "বাংলা",
+  tagL:"Clan Tag", copy:"📋 Copy", done:"✅ Copied", fail:"Press and hold the tag to copy", details:"Clan Details", rulesH:"⚔️ Strict Clan Rules (Read Before Joining)", penH:"⚠️ Penalties", p1:"1st violation: Warning", p2:"2nd violation: Demotion", p3:"Repeated violations: Kick", join:"Join the Clan", pname:"Your Name", ptag:"Player Tag", th:"Town Hall Level", wa:"WhatsApp Number", send:"Send Request on WhatsApp", foot:"This is a fan site and is not an official Supercell site.",
+  badNum:"Enter a valid WhatsApp number.", noLead:"The leader's number is not set yet.", opening:"Opening WhatsApp. Tap Send there to deliver your request." }
+};
+Object.assign(T, {"hi": {"slogan": "साथ खेलें, साथ जीतें", "stats": ["क्लैन लेवल", "सदस्य", "वॉर लीग", "लीडर", "न्यूनतम टाउन हॉल"], "tagL": "क्लैन टैग", "copy": "📋 कॉपी करें", "done": "✅ कॉपी हो गया", "fail": "टैग को दबाकर रखें और कॉपी करें", "details": "क्लैन की जानकारी", "rulesH": "⚔️ सख्त क्लैन नियम (जुड़ने से पहले पढ़ें)", "penH": "⚠️ दंड", "p1": "पहली गलती: चेतावनी", "p2": "दूसरी गलती: डिमोशन", "p3": "बार-बार गलती: किक", "join": "क्लैन में शामिल हों", "pname": "आपका नाम", "ptag": "प्लेयर टैग", "th": "टाउन हॉल लेवल", "wa": "WhatsApp नंबर", "send": "WhatsApp पर आवेदन भेजें", "foot": "यह एक फैन साइट है, Supercell की आधिकारिक साइट नहीं।", "badNum": "सही WhatsApp नंबर डालें।", "noLead": "लीडर का नंबर अभी सेट नहीं है।", "opening": "WhatsApp खुल रहा है। आवेदन पहुँचाने के लिए वहाँ Send दबाएँ।", "rules": ["सम्मान: सबका सम्मान रखते हुए कोई भी बात कर सकते हैं। यहाँ सब खुले विचारों वाले हैं।", "वॉर: वॉर में शामिल होने पर दोनों अटैक अनिवार्य हैं।", "CWL: लीडर या को-लीडर के निर्देश के अनुसार तय बेस पर ही अटैक करें।", "डोनेशन: माँगे गए ट्रूप्स ही दें। गलत डोनेशन नहीं।", "सक्रियता: एक्टिव रहें। निष्क्रिय सदस्य निकाले जा सकते हैं।", "प्रमोशन: अपनी रैंक कमाएँ। कभी प्रमोशन न माँगें।", "क्लैन गेम्स: सभी को योगदान देना होगा।", "कैपिटल रेड: सभी उपलब्ध अटैक पूरे करें।", "लीडरशिप: लीडर और को-लीडर के निर्देश मानें।", "वॉर चयन: लीडर द्वारा चुने गए खिलाड़ी अंतिम हैं। कोई बहस नहीं।", "समझदारी से अटैक: लापरवाही या जल्दबाज़ी में अटैक नहीं।", "अनुशासन: कोई बहाना नहीं, कोई पक्षपात नहीं।"]}, "ur": {"slogan": "ساتھ کھیلیں، ساتھ جیتیں", "stats": ["کلین لیول", "ممبرز", "وار لیگ", "لیڈر", "کم از کم ٹاؤن ہال"], "tagL": "کلین ٹیگ", "copy": "📋 کاپی کریں", "done": "✅ کاپی ہو گیا", "fail": "ٹیگ کو دبا کر رکھیں اور کاپی کریں", "details": "کلین کی تفصیلات", "rulesH": "⚔️ سخت کلین قوانین (شامل ہونے سے پہلے پڑھیں)", "penH": "⚠️ سزائیں", "p1": "پہلی خلاف ورزی: وارننگ", "p2": "دوسری خلاف ورزی: ڈیموشن", "p3": "بار بار خلاف ورزی: کِک", "join": "کلین میں شامل ہوں", "pname": "آپ کا نام", "ptag": "پلیئر ٹیگ", "th": "ٹاؤن ہال لیول", "wa": "WhatsApp نمبر", "send": "WhatsApp پر درخواست بھیجیں", "foot": "یہ ایک فین سائٹ ہے، Supercell کی آفیشل سائٹ نہیں۔", "badNum": "درست WhatsApp نمبر درج کریں۔", "noLead": "لیڈر کا نمبر ابھی سیٹ نہیں ہے۔", "opening": "WhatsApp کھل رہا ہے۔ درخواست پہنچانے کے لیے وہاں Send دبائیں۔", "rules": ["احترام: سب کا احترام کرتے ہوئے کوئی بھی بات کر سکتے ہیں۔ یہاں سب کھلے ذہن کے ہیں۔", "وار: وار میں شامل ہونے پر دونوں اٹیک لازمی ہیں۔", "CWL: لیڈر یا کو لیڈر کی ہدایت کے مطابق مقررہ بیس پر اٹیک کریں۔", "ڈونیشن: مانگے گئے ٹروپس دیں۔ غلط ڈونیشن نہیں۔", "سرگرمی: ایکٹو رہیں۔ غیر فعال ممبرز نکالے جا سکتے ہیں۔", "پروموشن: اپنا رینک خود کمائیں۔ کبھی پروموشن نہ مانگیں۔", "کلین گیمز: ہر ایک کو حصہ ڈالنا ہوگا۔", "کیپٹل ریڈ: تمام دستیاب اٹیک مکمل کریں۔", "قیادت: لیڈر اور کو لیڈر کی ہدایات پر عمل کریں۔", "وار سلیکشن: لیڈرز کے منتخب کھلاڑی حتمی ہیں۔ کوئی بحث نہیں۔", "سمجھداری سے اٹیک: لاپرواہی یا جلدبازی میں اٹیک نہیں۔", "نظم و ضبط: کوئی بہانہ نہیں، کوئی طرفداری نہیں۔"]}, "ar": {"slogan": "نلعب معاً وننتصر معاً", "stats": ["مستوى القبيلة", "الأعضاء", "دوري الحرب", "القائد", "الحد الأدنى لقاعة المدينة"], "tagL": "وسم القبيلة", "copy": "📋 نسخ", "done": "✅ تم النسخ", "fail": "اضغط مطولاً على الوسم لنسخه", "details": "تفاصيل القبيلة", "rulesH": "⚔️ قوانين القبيلة الصارمة (اقرأها قبل الانضمام)", "penH": "⚠️ العقوبات", "p1": "المخالفة الأولى: إنذار", "p2": "المخالفة الثانية: تخفيض الرتبة", "p3": "تكرار المخالفات: طرد", "join": "انضم إلى القبيلة", "pname": "اسمك", "ptag": "وسم اللاعب", "th": "مستوى قاعة المدينة", "wa": "رقم WhatsApp", "send": "أرسل الطلب عبر WhatsApp", "foot": "هذا موقع للمعجبين وليس موقعاً رسمياً لشركة Supercell.", "badNum": "أدخل رقم WhatsApp صحيحاً.", "noLead": "لم يتم تعيين رقم القائد بعد.", "opening": "جارٍ فتح WhatsApp. اضغط إرسال هناك لإيصال طلبك.", "rules": ["الاحترام: يمكنك التحدث في أي شيء مع احترام الجميع. الكل هنا منفتح.", "الحرب: الهجومان إلزاميان لمن يشارك.", "دوري القبائل CWL: هاجم القاعدة المحددة حسب تعليمات القائد أو مساعده.", "التبرعات: تبرع بالقوات المطلوبة. لا تبرعات خاطئة.", "النشاط: ابقَ نشطاً. قد يُطرد الأعضاء غير النشطين.", "الترقية: استحق رتبتك. لا تطلب الترقية أبداً.", "ألعاب القبيلة: على الجميع المساهمة.", "غارات العاصمة: أكمل جميع الهجمات المتاحة.", "القيادة: اتبع تعليمات القائد ومساعديه.", "اختيار الحرب: اختيار القادة للاعبين نهائي. لا جدال.", "هاجم بذكاء: لا هجمات متهورة أو متسرعة.", "الانضباط: لا أعذار ولا محاباة."]}, "id": {"slogan": "Main bersama, menang bersama", "stats": ["Level Clan", "Anggota", "Liga War", "Leader", "Minimal Town Hall"], "tagL": "Tag Clan", "copy": "📋 Salin", "done": "✅ Tersalin", "fail": "Tekan lama tag untuk menyalin", "details": "Detail Clan", "rulesH": "⚔️ Aturan Ketat Clan (Baca Sebelum Bergabung)", "penH": "⚠️ Sanksi", "p1": "Pelanggaran ke-1: Peringatan", "p2": "Pelanggaran ke-2: Turun pangkat", "p3": "Pelanggaran berulang: Dikeluarkan", "join": "Gabung Clan", "pname": "Nama Anda", "ptag": "Tag Pemain", "th": "Level Town Hall", "wa": "Nomor WhatsApp", "send": "Kirim Permintaan via WhatsApp", "foot": "Ini situs penggemar, bukan situs resmi Supercell.", "badNum": "Masukkan nomor WhatsApp yang benar.", "noLead": "Nomor leader belum diatur.", "opening": "Membuka WhatsApp. Tekan Send di sana untuk mengirim permintaan.", "rules": ["HORMAT: Bebas ngobrol apa saja asalkan tetap menghormati semua. Di sini semua berpikiran terbuka.", "WAR: Dua serangan wajib jika ikut.", "CWL: Serang base yang ditentukan sesuai arahan leader atau co-leader.", "DONASI: Donasikan pasukan yang diminta. Jangan salah donasi.", "AKTIF: Tetap aktif. Anggota pasif bisa dikeluarkan.", "PROMOSI: Raih pangkatmu. Jangan meminta promosi.", "CLAN GAMES: Semua wajib berkontribusi.", "CAPITAL RAID: Selesaikan semua serangan yang tersedia.", "KEPEMIMPINAN: Ikuti arahan leader dan co-leader.", "PILIHAN WAR: Pemain pilihan leader bersifat final. Tidak ada debat.", "SERANG CERDAS: Jangan menyerang asal atau terburu-buru.", "DISIPLIN: Tanpa alasan, tanpa pilih kasih."]}});
+for (const [k,[src,pick,ref]] of Object.entries({"bn": ["ক্লানের ID কোথা থেকে পেয়েছেন?", "বাছাই করুন", "যেখান থেকে পেয়েছেন তার নাম (ব্যক্তি, গ্রুপ, পেজ বা চ্যানেল)"], "en": ["Where did you get the clan ID?", "Select", "Name of the source (person, group, page or channel)"], "hi": ["क्लैन ID कहाँ से मिली?", "चुनें", "स्रोत का नाम (व्यक्ति, ग्रुप, पेज या चैनल)"], "ur": ["کلین ID کہاں سے ملی؟", "منتخب کریں", "ذریعے کا نام (شخص، گروپ، پیج یا چینل)"], "ar": ["من أين حصلت على معرف القبيلة؟", "اختر", "اسم المصدر (شخص أو مجموعة أو صفحة أو قناة)"], "id": ["Dari mana Anda mendapat ID clan?", "Pilih", "Nama sumber (orang, grup, halaman, atau channel)"]})) Object.assign(T[k], {src,pick,ref});
+let lang = "bn";
+function show() {
+  const t = T[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = ["ur","ar"].includes(lang) ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t[el.dataset.i]);
+  $("lang").value = lang; $("tag").dir = "ltr"; $("slogan").textContent = t.slogan; $("msg").textContent = ""; $("copied").textContent = "";
+  $("stats").replaceChildren(...Object.values(CLAN.stats).map((v,i) => {
+    const d = document.createElement("div"), b = document.createElement("b");
+    b.textContent = v; d.append(t.stats[i], b); return d; }));
+  $("rules").replaceChildren(...t.rules.map(r => { const li = document.createElement("li"); li.textContent = r; return li; }));
+}
+document.title = CLAN.name;
+for (const k of ["name","tag"]) $(k).textContent = CLAN[k];
+try { const v = localStorage.getItem("lang"); if (T[v]) lang = v; } catch {}
+show();
+$("lang").addEventListener("change", () => { lang = $("lang").value; try { localStorage.setItem("lang", lang); } catch {} show(); });
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(CLAN.tag); $("copied").textContent = T[lang].done; }
+  catch { getSelection().selectAllChildren($("tag")); $("copied").textContent = T[lang].fail; }
+});
+$("join").addEventListener("submit", e => {
+  e.preventDefault();
+  let n = $("wa").value.replace(/[\s()+-]/g, "");
+  if (/^01\d{9}$/.test(n)) n = "88" + n;
+  if (!/^\d{10,15}$/.test(n)) { $("msg").textContent = T[lang].badNum; return; }
+  if (!/^\d{10,15}$/.test(CLAN.leaderWhatsApp)) { $("msg").textContent = T[lang].noLead; return; }
+  const text = lang !== "bn" ? `I want to join the clan\nName: ${$("pname").value}\nPlayer Tag: ${$("ptag").value}\nTown Hall: ${$("th").value}\nWhatsApp: +${n}\nSource: ${$("src").value}\nSource name: ${$("ref").value}` : `ক্লানে জয়েন করতে চাই\nনাম: ${$("pname").value}\nপ্লেয়ার ট্যাগ: ${$("ptag").value}\nটাউন হল: ${$("th").value}\nWhatsApp: +${n}\nরেফারেন্স: ${$("src").value}\nরেফারেন্সের নাম: ${$("ref").value}`;
+  $("msg").textContent = T[lang].opening;
+  location.href = `https://wa.me/${CLAN.leaderWhatsApp}?text=${encodeURIComponent(text)}`;
+});
+</script>
+</body>
+</html>
